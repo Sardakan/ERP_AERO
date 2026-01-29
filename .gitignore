@@ -1,0 +1,45 @@
+# Node.js
+node_modules/
+npm-debug.log
+yarn-error.log
+yarn-debug.log
+.pnpm-debug.log
+
+# Локальные переменные
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Логи
+logs
+*.log
+
+# Бэкапы
+*.tmp
+*.bak
+
+# Docker
+Dockerfile.local
+docker-compose.override.yml
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Сборки
+dist/
+build/
+
+# Загруженные файлы (сохраняются на хосте, но не в репозитории)
+/uploads/*
+!.gitkeep
+
+# Артефакты Postman (если будут)
+Postman/*.postman_collection.json
+Postman/*.postman_environment.json

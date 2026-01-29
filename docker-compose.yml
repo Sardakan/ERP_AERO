@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  # MySQL
+  db:
+    image: mysql:8.0
+    container_name: erp-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: erpaero_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: unless-stopped
+
+  # Node.js
+  app:
+    build: .
+    container_name: erp-app
+    ports:
+      - "3000:3000"
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASS: root123
+      DB_NAME: erpaero_db
+      JWT_SECRET: your_strong_jwt_secret_key_64_chars_minimum_length_here_change_it
+      JWT_EXPIRES_IN: 600
+      REFRESH_TOKEN_EXPIRES_IN: 86400
+      UPLOAD_DIR: /app/uploads
+      MAX_FILE_SIZE: 10485760
+    depends_on:
+      - db
+    volumes:
+      - ./uploads:/app/uploads
+    restart: unless-stopped
+
+  # Adminer — веб-интерфейс для БД
+  adminer:
+    image: adminer
+    container_name: erp-adminer
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
